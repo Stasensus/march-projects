@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Все проекты — Март 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0f0f13;
+    color: #e0e0e0;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: #1a1a24;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    padding: 16px 24px;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #7c6aef;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+  }
+
+  .filter-sep {
+    width: 1px;
+    height: 24px;
+    background: #2a2a3a;
+    margin: 0 8px;
+  }
+
+  .filter-btn {
+    background: #1a1a24;
+    border: 1px solid #2a2a3a;
+    color: #ccc;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { background: #2a2a3a; }
+  .filter-btn.active { background: #7c6aef; color: #fff; border-color: #7c6aef; }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #1a1a24;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #2a2a3a;
+  }
+
+  thead th {
+    background: #22222e;
+    padding: 14px 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #888;
+    font-weight: 600;
+    border-bottom: 1px solid #2a2a3a;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #1f1f2e;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #1f1f2e; }
+  tbody tr.hidden { display: none; }
+
+  .project-name {
+    font-weight: 600;
+    color: #fff;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-right: 3px;
+    margin-bottom: 2px;
+  }
+
+  .tag-app { background: #1e3a5f; color: #5ba8f5; }
+  .tag-site { background: #1a3d2e; color: #4dd68e; }
+  .tag-doc { background: #3d2e1a; color: #d6944d; }
+  .tag-pptx { background: #3d1a3d; color: #d64dd6; }
+  .tag-script { background: #2e3d1a; color: #a8d64d; }
+  .tag-skill { background: #3d1a1a; color: #d64d4d; }
+  .tag-bot { background: #1a2e3d; color: #4db8d6; }
+  .tag-mcp { background: #2a1a3d; color: #a06aef; }
+  .tag-analytics { background: #2d1e2e; color: #ff7eb3; }
+  .tag-research { background: #1e3a3a; color: #7edcdc; }
+  .tag-pdf { background: #3a1e1e; color: #ff7e7e; }
+
+  .src {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .src-chat { background: #1a2a1a; color: #6aef7c; }
+  .src-code { background: #2a1a2a; color: #c07cef; }
+
+  .status-done { color: #4dd68e; font-size: 12px; }
+  .status-partial { color: #d6944d; font-size: 12px; }
+  .status-wip { color: #5ba8f5; font-size: 12px; }
+
+  .num { text-align: center; color: #555; font-size: 12px; }
+  .date { color: #666; font-size: 12px; white-space: nowrap; }
+
+  .counter {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+  }
+  .counter span { color: #7c6aef; font-weight: 600; }
+
+  @media (max-width: 768px) {
+    body { padding: 16px 8px; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 8px 6px; }
+    .stats { flex-direction: column; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Все проекты за март 2026</h1>
+  <p class="subtitle">Объединённый список из Claude Chat, Claude Cowork и Claude Code</p>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number">32</div>
+      <div class="stat-label">Проекта</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">7</div>
+      <div class="stat-label">Сайтов</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Приложения</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Бота / агента</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1</div>
+      <div class="stat-label">MCP-сервер</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">9</div>
+      <div class="stat-label">Документов</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Скриптов</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Презентации</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Скилла</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <span class="filter-label">Источник:</span>
+      <button class="filter-btn active" data-filter="src" data-val="all">Все</button>
+      <button class="filter-btn" data-filter="src" data-val="chat">Chat / Cowork</button>
+      <button class="filter-btn" data-filter="src" data-val="code">Claude Code</button>
+    </div>
+    <div class="filter-sep"></div>
+    <div class="filter-group">
+      <span class="filter-label">Тип:</span>
+      <button class="filter-btn active" data-filter="type" data-val="all">Все</button>
+      <button class="filter-btn" data-filter="type" data-val="app">Приложения</button>
+      <button class="filter-btn" data-filter="type" data-val="site">Сайты</button>
+      <button class="filter-btn" data-filter="type" data-val="bot">Боты</button>
+      <button class="filter-btn" data-filter="type" data-val="mcp">MCP</button>
+      <button class="filter-btn" data-filter="type" data-val="script">Скрипты</button>
+      <button class="filter-btn" data-filter="type" data-val="doc">Документы</button>
+      <button class="filter-btn" data-filter="type" data-val="pptx">Презентации</button>
+      <button class="filter-btn" data-filter="type" data-val="skill">Скиллы</button>
+    </div>
+  </div>
+
+  <div class="counter">Показано: <span id="visible-count">32</span> из 32</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30px">#</th>
+        <th style="width:60px">Дата</th>
+        <th style="width:26%">Проект</th>
+        <th>Задача</th>
+        <th>Что сделано</th>
+        <th style="width:80px">Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- #2 → 1 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">1</td>
+        <td class="date">2 мар</td>
+        <td>
+          <span class="project-name">Лендинг «Нейроинтеграция 2026»</span>
+          <span class="tag tag-site">сайт</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Посадочная страница для мастер-группы</td>
+        <td>HTML-лендинг: тёмная тема, анимации, квиз, тикер инструментов, фото. Деплой Vercel + GitHub</td>
+        <td class="status-done">Задеплоен</td>
+      </tr>
+
+      <!-- #5 → 2 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">2</td>
+        <td class="date">5 мар</td>
+        <td>
+          <span class="project-name">Лендинг «НейроПомощник»</span>
+          <span class="tag tag-site">сайт</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Рекламная страница ИИ-помощника для психологов</td>
+        <td>HTML-лендинг: светлая тема, 6 модулей курса, 3 тарифа, CTA → Telegram. Бриф на фото</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #7 → 3 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">3</td>
+        <td class="date">5 мар</td>
+        <td>
+          <span class="project-name">Методичка Claude Cowork</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Руководство для студентов курса по Claude Cowork</td>
+        <td>~30-страничный DOCX: установка, интерфейс, агентные задачи, 6 промптов, упражнения, глоссарий</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #8 → 4 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">4</td>
+        <td class="date">5 мар</td>
+        <td>
+          <span class="project-name">Методичка настроек Claude</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Руководство по всем настройкам Claude для новичков</td>
+        <td>DOCX: 10 секций — интерфейс, модели, инструменты, артефакты, проекты, стили, тарифы, MCP, чек-лист</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #13 → 5 -->
+      <tr data-src="chat" data-type="app">
+        <td class="num">5</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">Video Downloader</span>
+          <span class="tag tag-app">приложение</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Веб-приложение для скачивания видео с YouTube, TikTok, Instagram, VK</td>
+        <td>Node.js + Express на порту 3333, yt-dlp, починены cookies Chrome, автофоллбэк</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #14 → 6 -->
+      <tr data-src="chat" data-type="app">
+        <td class="num">6</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">Eisenhower Planner v2</span>
+          <span class="tag tag-app">приложение</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Планировщик задач по матрице Эйзенхауэра</td>
+        <td>HTML-приложение создано и доработано. Деплой на Vercel не завершён (нет токена)</td>
+        <td class="status-partial">Не задеплоен</td>
+      </tr>
+
+      <!-- #15 → 7 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">7</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">Портфолио Kireev</span>
+          <span class="tag tag-site">сайт</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Персональный сайт-портфолио</td>
+        <td>HTML в журнальном стиле: hero-секция с фото, статистика, контакты. Исправлен Telegram</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #16 → 8 -->
+      <tr data-src="chat" data-type="bot">
+        <td class="num">8</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">SpeakMate — AI Language Bot</span>
+          <span class="tag tag-bot">бот</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Голосовой бот для изучения языков через ролевые диалоги</td>
+        <td>Архитектурный документ, экономика, стек (Python + aiogram + GPT-4o-mini + Whisper), системный промпт с онбордингом</td>
+        <td class="status-partial">Архитектура готова</td>
+      </tr>
+
+      <!-- #17 → 9 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">9</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">Сайт Murallika</span>
+          <span class="tag tag-site">сайт</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Сайт для авторской росписи стен в Краснодарском крае</td>
+        <td>HTML-сайт, GitHub-репо, задеплоен на Vercel (muralika-site.vercel.app)</td>
+        <td class="status-done">Задеплоен</td>
+      </tr>
+
+      <!-- #18 → 10 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">10</td>
+        <td class="date">~15 мар</td>
+        <td>
+          <span class="project-name">Лендинг «Изучаем язык с ИИ»</span>
+          <span class="tag tag-site">сайт</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Сайт-анонс курса по изучению языков с помощью ИИ</td>
+        <td>HTML-лендинг, GitHub (Stasensus/language-ai-course), задеплоен на Vercel</td>
+        <td class="status-done">Задеплоен</td>
+      </tr>
+
+      <!-- #19 → 11 -->
+      <tr data-src="code" data-type="mcp">
+        <td class="num">11</td>
+        <td class="date">16 мар</td>
+        <td>
+          <span class="project-name">Knowledge-Base MCP Server</span>
+          <span class="tag tag-mcp">MCP</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Векторный поиск по личным документам через MCP-протокол</td>
+        <td>MCP-сервер: 1048 файлов, 24 911 чанков, векторные эмбеддинги, подключен к Claude Desktop</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #20 → 12 -->
+      <tr data-src="chat" data-type="script">
+        <td class="num">12</td>
+        <td class="date">16 мар</td>
+        <td>
+          <span class="project-name">Telethon-парсер Telegram-каналов</span>
+          <span class="tag tag-script">скрипт</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Сбор постов с метриками (просмотры, ER, реакции, комменты)</td>
+        <td>Python: Telethon MTProto API, views/forwards/reactions/comments, scoring top-5, ER по постам, summary</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #21 → 13 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">13</td>
+        <td class="date">16 мар</td>
+        <td>
+          <span class="project-name">Системный промпт анализа каналов v2.0</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Обновить промпт под новый JSON-формат с метриками</td>
+        <td>v2.0: 15 секций, виральность, глубина вовлечения, медиа-форматы, Python-скрипт, 7 инструментов</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #23 → 14 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">14</td>
+        <td class="date">16 мар</td>
+        <td>
+          <span class="project-name">Avito: стратегия + объявления</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>6 объявлений в формате воронки продаж для Avito</td>
+        <td>DOCX: 6 объявлений (от бесплатного до 25 000₽), 5 заголовков и 3 креатива на каждое, KPI</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #24 → 15 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">15</td>
+        <td class="date">16 мар</td>
+        <td>
+          <span class="project-name">Whisper: инструкции Win / Mac / Colab</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Три пошаговые инструкции для студентов</td>
+        <td>3 DOCX: Windows (4 шага), macOS (6), Google Colab (8). Единый стиль, цветные блоки, FAQ</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #26 → 16 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">16</td>
+        <td class="date">17 мар</td>
+        <td>
+          <span class="project-name">Whisper Colab: инструкция v2.0</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Переписать инструкцию под загрузку .ipynb</td>
+        <td>DOCX v2.0: загрузка .ipynb → GPU → ячейки, плейсхолдеры скриншотов, таблица таймингов, FAQ</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #27 → 17 -->
+      <tr data-src="chat" data-type="pptx">
+        <td class="num">17</td>
+        <td class="date">17 мар</td>
+        <td>
+          <span class="project-name">Презентация «ИИ вместо репетитора»</span>
+          <span class="tag tag-pptx">презентация</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Редизайн 75-слайдовой презентации по изучению языков с ИИ</td>
+        <td>46 слайдов: полное сохранение контента, новый визуальный стиль, обновлённые инструменты 2025</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #28 → 18 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">18</td>
+        <td class="date">18 мар</td>
+        <td>
+          <span class="project-name">Руководство PowerShell + GitHub</span>
+          <span class="tag tag-site">SPA</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>Интерактивное руководство по терминалу и Git</td>
+        <td>HTML SPA с табами: PowerShell, Git, GitHub, Claude Code, шпаргалка. Teal-палитра</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #29 → 19 -->
+      <tr data-src="chat" data-type="site">
+        <td class="num">19</td>
+        <td class="date">18 мар</td>
+        <td>
+          <span class="project-name">Руководство по настройке VPS</span>
+          <span class="tag tag-site">SPA</span>
+          <span class="src src-chat">Chat</span>
+        </td>
+        <td>7-шаговое руководство по VPS для kireev.ru</td>
+        <td>HTML SPA: stepper-навигация, SSH, Nginx, DNS, SSL, Claude Code на сервере. Чеклисты</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #32 → 20 -->
+      <tr data-src="code" data-type="script">
+        <td class="num">20</td>
+        <td class="date">18 мар</td>
+        <td>
+          <span class="project-name">Threads Scraper</span>
+          <span class="tag tag-script">скрипт</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Парсинг публичных профилей Threads — посты, лайки, комментарии</td>
+        <td>Python + Playwright: перехват GraphQL, пагинация, фильтрация по дате, экспорт CSV</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #33 → 21 -->
+      <tr data-src="code" data-type="skill">
+        <td class="num">21</td>
+        <td class="date">18 мар</td>
+        <td>
+          <span class="project-name">Skills для Claude Code</span>
+          <span class="tag tag-skill">скилл</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Библиотека переиспользуемых скиллов для Claude Code</td>
+        <td>15 скиллов: brainstorming, TDD, debugging, code review, git worktrees, plan execution и др.</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #35 → 22 -->
+      <tr data-src="chat" data-type="pptx">
+        <td class="num">22</td>
+        <td class="date">~18 мар</td>
+        <td>
+          <span class="project-name">Презентация «ИИ и профессии»</span>
+          <span class="tag tag-pptx">презентация</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Выступление о влиянии ИИ на профессии будущего</td>
+        <td>PPTX 18 слайдов: киберпанк, красная/зелёная зоны профессий, демо, 30-дневный план, заметки докладчика</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #37 → 23 -->
+      <tr data-src="chat" data-type="skill">
+        <td class="num">23</td>
+        <td class="date">~18 мар</td>
+        <td>
+          <span class="project-name">Tone of Voice Skill</span>
+          <span class="tag tag-skill">скилл</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Скилл для генерации постов в заданном тоне</td>
+        <td>Скилл создан, A/B тестирование (6 запусков), HTML-вьювер для сравнения результатов</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #38 → 24 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">24</td>
+        <td class="date">18–19 мар</td>
+        <td>
+          <span class="project-name">Практикум «Изучаем язык с ИИ»</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Cowork + Code</span>
+        </td>
+        <td>Полный пакет материалов для запуска практикума</td>
+        <td>DOCX ~25 стр.: программа 2 дней, 10-дневный прогрев (7 постов), воронка, лендинг, 3 объявления, FAQ, ценовая стратегия</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #39 → 25 -->
+      <tr data-src="chat" data-type="script">
+        <td class="num">25</td>
+        <td class="date">~19 мар</td>
+        <td>
+          <span class="project-name">Trend Watcher</span>
+          <span class="tag tag-script">скрипт</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Ежедневный мониторинг трендов из Reddit и Threads</td>
+        <td>Python: PRAW, Playwright, Claude API, HTML-отчёты. 14 RU + 9 EN аккаунтов, расписание 9:00</td>
+        <td class="status-partial">Threads требует доработки</td>
+      </tr>
+
+      <!-- #41 → 26 -->
+      <tr data-src="code" data-type="bot">
+        <td class="num">26</td>
+        <td class="date">25 мар</td>
+        <td>
+          <span class="project-name">Polymarket Copy-Trading Bot</span>
+          <span class="tag tag-bot">бот</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Автоматическое копирование сделок успешных трейдеров на Polymarket</td>
+        <td>Scanner → Analyzer (8 критериев) → Executor. Риск-менеджмент (2%/сделка, 10% стоп), Telegram-уведомления, SQLite, рейтинг кошельков</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #42 → 27 -->
+      <tr data-src="code" data-type="script">
+        <td class="num">27</td>
+        <td class="date">26 мар</td>
+        <td>
+          <span class="project-name">BZ Articles + save_article.py</span>
+          <span class="tag tag-script">скрипт</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Система сохранения статей в формате DOCX</td>
+        <td>Python: конвертация JSON → DOCX с форматированием, regex-санитизация</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #43 → 28 -->
+      <tr data-src="code" data-type="doc">
+        <td class="num">28</td>
+        <td class="date">26–28 мар</td>
+        <td>
+          <span class="project-name">Мастер-класс по Claude Code</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Материалы для мастер-класса по использованию Claude Code</td>
+        <td>План мастер-класса (DOCX) + практические задания (DOCX), суммарно ~38 КБ</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #44 → 29 -->
+      <tr data-src="code" data-type="bot">
+        <td class="num">29</td>
+        <td class="date">~27 мар</td>
+        <td>
+          <span class="project-name">AI Assistant — Telegram-бот</span>
+          <span class="tag tag-bot">бот</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Персональный ИИ-ассистент: голос → задачи, календарь, напоминания</td>
+        <td>На VPS (Docker Compose): Whisper-транскрипция, Claude-классификация, Leantime, Google Calendar, APScheduler</td>
+        <td class="status-partial">Gmail в планах</td>
+      </tr>
+
+      <!-- #46 → 30 -->
+      <tr data-src="code" data-type="app">
+        <td class="num">30</td>
+        <td class="date">29 мар</td>
+        <td>
+          <span class="project-name">Pomodoro Timer</span>
+          <span class="tag tag-app">приложение</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Веб-приложение тайм-менеджмента в стиле Pomodoro</td>
+        <td>Настраиваемые интервалы, счётчик томатов, тепловая карта 30 дней, звуки, тёмная тема, localStorage</td>
+        <td class="status-done">Готово</td>
+      </tr>
+
+      <!-- #47 → 31 -->
+      <tr data-src="code" data-type="app">
+        <td class="num">31</td>
+        <td class="date">30 мар</td>
+        <td>
+          <span class="project-name">Threads Content Machine</span>
+          <span class="tag tag-app">full-stack</span>
+          <span class="src src-code">Code</span>
+        </td>
+        <td>Автоматическая генерация и публикация контента в Threads</td>
+        <td>FastAPI + React + PostgreSQL + Redis + Celery (3 воркера) + Docker Compose + Nginx. AI-исследование, генерация, публикация, веб-дашборд</td>
+        <td class="status-partial">В разработке</td>
+      </tr>
+
+      <!-- #48 → 32 -->
+      <tr data-src="chat" data-type="doc">
+        <td class="num">32</td>
+        <td class="date">мар</td>
+        <td>
+          <span class="project-name">Стратегия сообщества</span>
+          <span class="tag tag-doc">документ</span>
+          <span class="src src-chat">Cowork</span>
+        </td>
+        <td>Стратегия создания и развития сообщества: контент, вовлечение, монетизация</td>
+        <td>Приглашения, контент, Boosty для монетизации, мастермайнды со спикерами</td>
+        <td class="status-wip">В процессе</td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<script>
+const state = { src: 'all', type: 'all' };
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.dataset.filter;
+    const val = btn.dataset.val;
+    state[group] = val;
+
+    document.querySelectorAll(`.filter-btn[data-filter="${group}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  let visible = 0;
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    const matchSrc = state.src === 'all' || tr.dataset.src === state.src;
+    const matchType = state.type === 'all' || tr.dataset.type === state.type;
+    const show = matchSrc && matchType;
+    tr.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('visible-count').textContent = visible;
+}
+</script>
+</body>
+</html>
